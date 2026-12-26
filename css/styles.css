@@ -11,37 +11,13 @@
     border-radius: 8px;
     padding: 0;
     display: inline-block;
-    position: relative; /* anchor for the 1px star hit-target */
+    position: relative;
 }
 .logo-img {
     max-height: 220px;
     width: auto;
     object-fit: contain;
     display: block;
-}
-/* Invisible 1×1 click target at the center of the AI star on the logo */
-.logo-star-pixel {
-    position: absolute;
-    left: 94.48%;
-    top: 94.48%;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: 0;
-    border: 0;
-    background: transparent;
-    opacity: 0;
-    cursor: default;
-    z-index: 5;
-    /* Expand hit area slightly via transparent padding without changing visual size:
-       keep the visible/layout box at 1×1; use a larger invisible overlay via outline-offset trick won't work.
-       Use transform so the element stays 1×1 but is easier? User asked for a pixel — keep 1×1. */
-    transform: translate(-50%, -50%);
-    text-decoration: none;
-    color: transparent;
-    font-size: 0;
-    line-height: 0;
-    overflow: hidden;
 }
 
 /* Water Header Container */
@@ -124,3 +100,36 @@
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: #0f172a; }
 ::-webkit-scrollbar-thumb { background: var(--brand-blue); border-radius: 4px; }
+
+
+/* Accessibility and responsive refinements */
+.logo-img { max-width: min(100%, 280px); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+
+/* Sticky mobile call bar */
+#mobileCallBar {
+    padding-bottom: max(0.625rem, env(safe-area-inset-bottom));
+}
+.safe-area-pb {
+    padding-bottom: max(0.625rem, env(safe-area-inset-bottom));
+}
+
+/* Stronger focus visibility for keyboard users */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
+}
+
+/* News cards — ensure empty grid message spans full width */
+#newsGrid > .col-span-full {
+    grid-column: 1 / -1;
+}
+
+/* Slightly reduce logo on very small phones */
+@media (max-width: 380px) {
+    .logo-img { max-height: 140px; }
+}
